@@ -2,7 +2,7 @@
   'use strict';
 
   var cfg = window.WEDDING || {};
-  var GALLERY_COUNT = 12;
+  var GALLERY_COUNT = 26;
   var GALLERY_FIRST = 9;
   var GB_PAGE = 5;
   var VENUE_QUERY = 'JW메리어트호텔서울';
@@ -208,7 +208,8 @@
     var any = false;
 
     sides.forEach(function (side, si) {
-      var people = (acc[side.key] || []).filter(function (p) { return p.bank && p.number; });
+      // 번호가 아직 없는 사람도 이름은 보여 주고 "계좌번호 준비 중"으로 표시
+      var people = (acc[side.key] || []).filter(function (p) { return p.name; });
       if (!people.length) return;
       any = true;
 
@@ -226,14 +227,17 @@
         var row = el('div', 'acc-row');
         var info = el('div', 'acc-info');
         info.appendChild(el('span', 'who', p.role + ' ' + p.name));
-        info.appendChild(el('span', 'num', p.bank + ' ' + p.number));
+        var ready = p.bank && p.number;
+        info.appendChild(ready ? el('span', 'num', p.bank + ' ' + p.number) : el('span', 'num-empty', '계좌번호 준비 중'));
         var actions = el('div', 'acc-actions');
-        var copy = el('button', 'btn-small', '복사');
-        copy.type = 'button';
-        copy.setAttribute('aria-label', p.role + ' ' + p.name + ' 계좌번호 복사');
-        copy.addEventListener('click', function () { copyText(p.bank + ' ' + p.number, '계좌번호를 복사했어요'); });
-        actions.appendChild(copy);
-        if (p.kakaopay) {
+        if (ready) {
+          var copy = el('button', 'btn-small', '복사');
+          copy.type = 'button';
+          copy.setAttribute('aria-label', p.role + ' ' + p.name + ' 계좌번호 복사');
+          copy.addEventListener('click', function () { copyText(p.bank + ' ' + p.number, '계좌번호를 복사했어요'); });
+          actions.appendChild(copy);
+        }
+        if (ready && p.kakaopay) {
           var pay = el('a', 'btn-small', '카카오페이');
           pay.href = p.kakaopay;
           pay.target = '_blank';

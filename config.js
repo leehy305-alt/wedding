@@ -7,17 +7,17 @@ window.WEDDING = {
   // 비어 있으면 참석 여부·방명록은 "곧 열려요"로 표시돼요.
   appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyYTIBYU2JQij8aQY0unfLlHsID8if_4_LPET3yZmjLlTl3EbL_5TryDzMPLpPon5t0/exec',
 
-  // 계좌: bank와 number를 둘 다 채운 사람만 페이지에 보여요.
-  // 모두 비어 있으면 "마음 전하실 곳" 섹션 전체가 숨겨져요.
+  // 계좌: bank와 number를 둘 다 채우면 번호와 복사 버튼이 보여요.
+  // 비어 있으면 이름 옆에 "계좌번호 준비 중"으로 보여요. 넣지 않을 사람은 줄을 지우세요.
   // kakaopay: 카카오페이 송금 링크 (선택). 예: 'https://qr.kakaopay.com/xxxxxxxx'
   accounts: {
     groom: [
-      { role: '신랑', name: '이호영', bank: '', number: '', kakaopay: '' },
+      { role: '신랑', name: '이호영', bank: '우리은행', number: '1002-147-953427', kakaopay: '' },
       { role: '아버지', name: '이석화', bank: '', number: '', kakaopay: '' },
       { role: '어머니', name: '최경화', bank: '', number: '', kakaopay: '' }
     ],
     bride: [
-      { role: '신부', name: '이혜영', bank: '', number: '', kakaopay: '' },
+      { role: '신부', name: '이혜영', bank: '우리은행', number: '1002-154-816094', kakaopay: '' },
       { role: '아버지', name: '이용국', bank: '', number: '', kakaopay: '' },
       { role: '어머니', name: '오성아', bank: '', number: '', kakaopay: '' }
     ]
