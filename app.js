@@ -3,7 +3,6 @@
 
   var cfg = window.WEDDING || {};
   var GALLERY_COUNT = 26;
-  var GALLERY_FIRST = 9;
   var GB_PAGE = 5;
   var VENUE_QUERY = 'JW메리어트호텔서울';
 
@@ -99,27 +98,66 @@
   // ── 갤러리 · 크게 보기 ────────────────────────────────────
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
+  // 큰 사진을 한 장씩 옆으로 넘기고, 아래 작은 사진 줄로 바로 이동
+  var galleryIndex = 0;
+
+  function galleryGoTo(i, instant) {
+    var track = $('gallery');
+    i = Math.max(0, Math.min(GALLERY_COUNT - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: instant ? 'auto' : 'smooth' });
+  }
+
   function renderGallery() {
-    var grid = $('gallery');
+    var track = $('gallery');
+    var thumbs = $('g-thumbs');
     for (var i = 1; i <= GALLERY_COUNT; i++) {
       var btn = el('button');
       btn.type = 'button';
       btn.setAttribute('aria-label', '사진 ' + i + ' 크게 보기');
-      if (i > GALLERY_FIRST) btn.hidden = true;
       var img = el('img');
-      img.src = 'images/gallery/thumb/' + pad(i) + '.jpg';
+      img.src = 'images/gallery/' + pad(i) + '.jpg';
       img.alt = '';
-      img.loading = 'lazy';
+      if (i > 2) img.loading = 'lazy';
       btn.appendChild(img);
       btn.addEventListener('click', openLightbox.bind(null, i - 1));
-      grid.appendChild(btn);
+      track.appendChild(btn);
+
+      var tb = el('button');
+      tb.type = 'button';
+      tb.setAttribute('aria-label', i + '번째 사진으로');
+      var timg = el('img');
+      timg.src = 'images/gallery/thumb/' + pad(i) + '.jpg';
+      timg.alt = '';
+      timg.loading = 'lazy';
+      tb.appendChild(timg);
+      tb.addEventListener('click', galleryGoTo.bind(null, i - 1, false));
+      thumbs.appendChild(tb);
     }
-    var more = $('gallery-more');
-    more.textContent = '사진 더보기 (+' + (GALLERY_COUNT - GALLERY_FIRST) + ')';
-    more.addEventListener('click', function () {
-      grid.querySelectorAll('button[hidden]').forEach(function (b) { b.hidden = false; });
-      more.hidden = true;
+
+    function update() {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i === galleryIndex && $('g-count').textContent) return;
+      galleryIndex = i;
+      $('g-count').textContent = (i + 1) + ' / ' + GALLERY_COUNT;
+      $('g-prev').hidden = i === 0;
+      $('g-next').hidden = i === GALLERY_COUNT - 1;
+      Array.prototype.forEach.call(thumbs.children, function (t, k) {
+        t.setAttribute('aria-current', String(k === i));
+      });
+      // 작은 사진 줄에서 현재 사진이 가운데 오도록 (페이지는 움직이지 않게 가로로만)
+      var cur = thumbs.children[i];
+      thumbs.scrollTo({ left: cur.offsetLeft - (thumbs.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
+    }
+
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', function () { galleryGoTo(galleryIndex, true); });
+    $('g-prev').addEventListener('click', function () { galleryGoTo(galleryIndex - 1); });
+    $('g-next').addEventListener('click', function () { galleryGoTo(galleryIndex + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); galleryGoTo(galleryIndex + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); galleryGoTo(galleryIndex - 1); }
     });
+    update();
   }
 
   var lbIndex = 0;
@@ -151,7 +189,10 @@
     $('lightbox').hidden = true;
     document.body.style.overflow = '';
     document.removeEventListener('keydown', onLightboxKey);
-    if (lbReturnFocus) lbReturnFocus.focus();
+    // 크게 보기에서 넘긴 사진을 갤러리에도 맞춰 둠
+    galleryGoTo(lbIndex, true);
+    var back = $('gallery').children[lbIndex] || lbReturnFocus;
+    if (back) back.focus({ preventScroll: true });
   }
 
   function setupLightbox() {

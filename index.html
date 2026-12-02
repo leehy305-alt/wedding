@@ -72,8 +72,17 @@
   <section class="section">
     <p class="eyebrow">GALLERY</p>
     <h2>우리의 순간</h2>
-    <div class="gallery" id="gallery"></div>
-    <button type="button" class="btn-outline" id="gallery-more">사진 더보기</button>
+    <div class="slider" aria-roledescription="carousel" aria-label="웨딩 사진, 옆으로 넘겨 보세요">
+      <div class="slider-track" id="gallery" tabindex="0"></div>
+      <button type="button" class="slider-nav slider-prev" id="g-prev" aria-label="이전 사진">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button type="button" class="slider-nav slider-next" id="g-next" aria-label="다음 사진">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p class="slider-count" id="g-count" aria-live="polite"></p>
+    <div class="thumbs" id="g-thumbs"></div>
   </section>
 
   <!-- 오시는 길 -->
