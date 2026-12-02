@@ -3,6 +3,8 @@
 
   var cfg = window.WEDDING || {};
   var GALLERY_COUNT = 26;
+  // 사진 순서·파일을 바꾸면 올림: 휴대폰이 예전 사진을 기억해 섞이는 것을 막음
+  var PHOTO_V = '?v=20261203e';
   var GB_PAGE = 5;
   var VENUE_QUERY = 'JW메리어트호텔서울';
 
@@ -115,7 +117,7 @@
       btn.type = 'button';
       btn.setAttribute('aria-label', '사진 ' + i + ' 크게 보기');
       var img = el('img');
-      img.src = 'images/gallery/' + pad(i) + '.jpg';
+      img.src = 'images/gallery/' + pad(i) + '.jpg' + PHOTO_V;
       img.alt = '';
       if (i > 2) img.loading = 'lazy';
       btn.appendChild(img);
@@ -126,7 +128,7 @@
       tb.type = 'button';
       tb.setAttribute('aria-label', i + '번째 사진으로');
       var timg = el('img');
-      timg.src = 'images/gallery/thumb/' + pad(i) + '.jpg';
+      timg.src = 'images/gallery/thumb/' + pad(i) + '.jpg' + PHOTO_V;
       timg.alt = '';
       timg.loading = 'lazy';
       tb.appendChild(timg);
@@ -165,7 +167,7 @@
 
   function showPhoto(i) {
     lbIndex = (i + GALLERY_COUNT) % GALLERY_COUNT;
-    $('lb-img').src = 'images/gallery/' + pad(lbIndex + 1) + '.jpg';
+    $('lb-img').src = 'images/gallery/' + pad(lbIndex + 1) + '.jpg' + PHOTO_V;
     $('lb-img').alt = '사진 ' + (lbIndex + 1);
     $('lb-count').textContent = (lbIndex + 1) + ' / ' + GALLERY_COUNT;
   }
