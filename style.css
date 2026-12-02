@@ -1,6 +1,6 @@
 :root {
-  /* 다크 모드에서도 밝은 화면 유지 (index.html의 color-scheme 메타와 같이) */
-  color-scheme: only light;
+  /* 다크 모드 지원 표시 (삼성 인터넷의 강제 어둡게 방지). 아래 다크 모드 규칙에서 같은 밝은 색을 다시 지정 */
+  color-scheme: light dark;
   --ground: #FFFFFF;
   --soft: #F7F7F5;
   --outer: #EFEFEC;
@@ -13,6 +13,25 @@
   --red: #B04A3E;
   --font: 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif;
 }
+
+/* 다크 모드에서도 지금과 똑같은 밝은 화면 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #FFFFFF;
+    --soft: #F7F7F5;
+    --outer: #EFEFEC;
+    --ink: #333333;
+    --muted: #6F6F6F;
+    --faint: #8C8C8C;
+    --line: #E4E4E1;
+    --line-strong: #D2D2CE;
+    --accent: #4A4A4A;
+    --red: #B04A3E;
+  }
+  html, body { background: var(--outer); color: var(--ink); }
+}
+/* 입력칸·선택 목록은 항상 밝은 모양 */
+input, select, textarea, button { color-scheme: light; }
 
 * { box-sizing: border-box; }
 
