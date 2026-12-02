@@ -7,8 +7,8 @@ window.WEDDING = {
   // 비어 있으면 참석 여부·방명록은 "곧 열려요"로 표시돼요.
   appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyYTIBYU2JQij8aQY0unfLlHsID8if_4_LPET3yZmjLlTl3EbL_5TryDzMPLpPon5t0/exec',
 
-  // 계좌: bank와 number를 둘 다 채우면 번호와 복사 버튼이 보여요.
-  // 비어 있으면 이름 옆에 "계좌번호 준비 중"으로 보여요. 넣지 않을 사람은 줄을 지우세요.
+  // 계좌: bank와 number를 둘 다 채운 사람만 페이지에 보여요.
+  // 한쪽(신랑측·신부측)이 모두 비어 있으면 그쪽 칸이 숨겨지고, 전부 비어 있으면 섹션이 숨겨져요.
   // kakaopay: 카카오페이 송금 링크 (선택). 예: 'https://qr.kakaopay.com/xxxxxxxx'
   accounts: {
     groom: [
@@ -23,12 +23,9 @@ window.WEDDING = {
     ]
   },
 
-  // 호텔 웨딩 담당자에게 확인한 뒤 채워 주세요. 비워 두면 기본 문구만 보여요.
-  directions: {
-    subwayExit: '',   // 예: '8-1번 출구'
-    bus: '',          // 예: '고속터미널 정류장 하차 (간선 000, 지선 0000)' — 비우면 버스 줄이 숨겨져요
-    parkingFree: ''   // 예: '하객 2시간 무료'
-  },
+  // 카카오 개발자 앱의 JavaScript 키. 넣으면 "오시는 길"에 작은 카카오맵이 떠요.
+  // (developers.kakao.com → 내 애플리케이션 → 앱 키 → JavaScript 키)
+  kakaoJsKey: '76de22117094cfd42f660ad0bf9b3609',
 
   // 아래는 보통 바꿀 일이 없어요.
   weddingDate: { year: 2027, month: 3, day: 6 },

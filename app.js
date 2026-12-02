@@ -184,17 +184,35 @@
       }, 1500);
     });
 
-    var d = cfg.directions || {};
-    if (d.subwayExit) {
-      $('subway-text').textContent = '3·7·9호선 고속터미널역 ' + d.subwayExit + '에서 호텔과 지하로 연결됩니다.';
-    }
-    if (d.bus) {
-      $('bus-text').textContent = d.bus;
-      $('bus-row').hidden = false;
-    }
-    if (d.parkingFree) {
-      $('parking-text').textContent = '신세계 센트럴 지하주차장을 이용하시고, 호텔에서 주차 인증을 받아 주세요. (' + d.parkingFree + ')';
-    }
+  }
+
+  // ── 카카오맵 (config.js에 JavaScript 키가 있을 때만) ───────
+  function setupKakaoMap() {
+    if (!cfg.kakaoJsKey) return;
+    var box = $('kakao-map');
+    var script = document.createElement('script');
+    script.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=' + encodeURIComponent(cfg.kakaoJsKey);
+    script.onload = function () {
+      window.kakao.maps.load(function () {
+        var maps = window.kakao.maps;
+        // 좌표를 직접 넣지 않고 주소 검색으로 위치를 찾음
+        new maps.services.Geocoder().addressSearch('서울 서초구 신반포로 176', function (result, status) {
+          if (status !== maps.services.Status.OK || !result.length) return;
+          var pos = new maps.LatLng(result[0].y, result[0].x);
+          box.hidden = false;
+          var map = new maps.Map(box, { center: pos, level: 3 });
+          map.setZoomable(false);
+          new maps.Marker({ map: map, position: pos });
+          new maps.CustomOverlay({
+            map: map,
+            position: pos,
+            yAnchor: 2.6,
+            content: '<div class="map-label">JW 메리어트 호텔 서울</div>'
+          });
+        });
+      });
+    };
+    document.head.appendChild(script);
   }
 
   // ── 계좌 ──────────────────────────────────────────────────
@@ -208,8 +226,8 @@
     var any = false;
 
     sides.forEach(function (side, si) {
-      // 번호가 아직 없는 사람도 이름은 보여 주고 "계좌번호 준비 중"으로 표시
-      var people = (acc[side.key] || []).filter(function (p) { return p.name; });
+      // config.js에 은행과 번호를 둘 다 채운 사람만 표시
+      var people = (acc[side.key] || []).filter(function (p) { return p.bank && p.number; });
       if (!people.length) return;
       any = true;
 
@@ -227,17 +245,14 @@
         var row = el('div', 'acc-row');
         var info = el('div', 'acc-info');
         info.appendChild(el('span', 'who', p.role + ' ' + p.name));
-        var ready = p.bank && p.number;
-        info.appendChild(ready ? el('span', 'num', p.bank + ' ' + p.number) : el('span', 'num-empty', '계좌번호 준비 중'));
+        info.appendChild(el('span', 'num', p.bank + ' ' + p.number));
         var actions = el('div', 'acc-actions');
-        if (ready) {
-          var copy = el('button', 'btn-small', '복사');
-          copy.type = 'button';
-          copy.setAttribute('aria-label', p.role + ' ' + p.name + ' 계좌번호 복사');
-          copy.addEventListener('click', function () { copyText(p.bank + ' ' + p.number, '계좌번호를 복사했어요'); });
-          actions.appendChild(copy);
-        }
-        if (ready && p.kakaopay) {
+        var copy = el('button', 'btn-small', '복사');
+        copy.type = 'button';
+        copy.setAttribute('aria-label', p.role + ' ' + p.name + ' 계좌번호 복사');
+        copy.addEventListener('click', function () { copyText(p.bank + ' ' + p.number, '계좌번호를 복사했어요'); });
+        actions.appendChild(copy);
+        if (p.kakaopay) {
           var pay = el('a', 'btn-small', '카카오페이');
           pay.href = p.kakaopay;
           pay.target = '_blank';
@@ -381,6 +396,27 @@
     });
   }
 
+  // ── 배경음악 ──────────────────────────────────────────────
+  function setupBgm() {
+    var btn = $('bgm-btn');
+    var audio = $('bgm');
+    function setState(on) {
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+    }
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        audio.volume = 0.6;
+        var p = audio.play();
+        if (p && p.then) p.then(function () { setState(true); }, function () { toast('음악을 재생하지 못했어요'); });
+        else setState(true);
+      } else {
+        audio.pause();
+        setState(false);
+      }
+    });
+  }
+
   // ── 공유 ──────────────────────────────────────────────────
   function setupShare() {
     var url = cfg.shareUrl || location.href;
@@ -399,8 +435,10 @@
   renderGallery();
   setupLightbox();
   setupDirections();
+  setupKakaoMap();
   renderAccounts();
   setupRsvp();
   setupGuestbook();
   setupShare();
+  setupBgm();
 })();
