@@ -13,13 +13,13 @@ window.WEDDING = {
   accounts: {
     groom: [
       { role: '신랑', name: '이호영', bank: '우리은행', number: '1002-147-953427', kakaopay: '' },
-      { role: '아버지', name: '이석화', bank: '', number: '', kakaopay: '' },
-      { role: '어머니', name: '최경화', bank: '', number: '', kakaopay: '' }
+      { role: '아버지', name: '이석화', bank: '농협', number: '205812-52-015713', kakaopay: '' },
+      { role: '어머니', name: '최경화', bank: '우체국', number: '310508-06-007639', kakaopay: '' }
     ],
     bride: [
       { role: '신부', name: '이혜영', bank: '우리은행', number: '1002-154-816094', kakaopay: '' },
-      { role: '아버지', name: '이용국', bank: '', number: '', kakaopay: '' },
-      { role: '어머니', name: '오성아', bank: '', number: '', kakaopay: '' }
+      { role: '아버지', name: '이용국', bank: '하나', number: '680-910280-74507', kakaopay: '' },
+      { role: '어머니', name: '오성아', bank: '농협', number: '174745-52-022918', kakaopay: '' }
     ]
   },
 
